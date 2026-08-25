@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 👥 Gestion des utilisateurs | S2m</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='utilisateurs.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+   <div class="dashboard">
+        <div class="sidebar">
+            <!--<h2>S2m</h2>-->
+            <!--<a href="{{ url_for('login') }}"><img src="{{ url_for('static', filename='logo1.jpg') }}" class="logo" ></a>
+        -->
+            <ul>
+                <li>
+                    <a href="{{ url_for('dashboard') }}">
+                        <i class="fa-solid fa-house"></i>Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="/utilisateurs">
+                        <i class="fa-solid fa-users"></i>Gestion des utilisateurs
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('risques') }}">
+                        <i class="fa-solid fa-triangle-exclamation"></i>Gestion des risques
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('declaration_incident') }}">
+                        <i class="fa-solid fa-circle-exclamation"></i>Déclaration d'incident
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('liste_incidents') }}">
+                        <i class="fa-solid fa-list"></i>Liste des incidents
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('plan_action') }}">
+                        <i class="fa-solid fa-list-check"></i>Plan d'action
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('statistiques') }}">
+                        <i class="fa-solid fa-chart-column"></i>Statistiques
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('administration') }}">
+                        <i class="fa-solid fa-gear"></i>Administration
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('deconnexion') }}">
+                        <i class="fa-solid fa-right-from-bracket"></i>Deconnexion
+                    </a>
+                </li>
+            </ul>
+        </div> 
+<div class="content">
+    <div class="header">
+            <h1>Getion des Utilisateurs</h1>
+        <a href="{{ url_for('ajouter_utilisateur') }}"><button class="ajouter_utilisateur">
+            <i class="fa-solid fa-user-plus"></i>Ajouter un utilisateur
+        </button>
+        </a>
+    </div>
+        <form action="/utilisateurs", method="GET" class="search">
+            <input type="text" name="recherche" placeholder="Rechercher un utilisateur" value="{{ recherche if recherche else ''}}">
+        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i>Rechercher</button>
+        </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Téléphone</th>
+                <th>Département</th>
+                <th>Role</th>
+                <th>Statut</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+    {% for utilisateur in utilisateurs %}
+    <tr>
+        <td>{{ utilisateur.id }}</td>
+        <td>{{ utilisateur.nom }}</td>
+        <td>{{ utilisateur.prenom }}</td>
+        <td>{{ utilisateur.email }}</td>
+        <td>{{ utilisateur.telephone }}</td>
+        <td>{{ utilisateur.departement }}</td>
+        <td>{{ utilisateur.role }}</td>
+        <td>{{ utilisateur.statut }}</td>
+            <td class="actions">
+            <a href="/voir_utilisateur/{{ utilisateur.id }}">
+               <button class="voir"><i class="fa-solid fa-eye"></i></button>
+            </a>
+            <a href="{{ url_for('modifier_utilisateur', id=utilisateur.id) }}">
+                <button class="modifier"><i class="fa-solid fa-pen"></i></button></a>
+            <a href="{{ url_for('supprimer_utilisateur', id=utilisateur.id) }}"
+               onclick="return confirm('Voulez-vous supprimer cet utilisateur ?')">
+                <button class="supprimer">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+    </table>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<script>
+Swal.fire({
+    icon: "{{ category }}",
+    title: "{{ message }}",
+    toast: true,
+    position: "top-end",
+    showConfirmButton: false,
+    timer: 2000
+});
+</script>
+{% endfor %}
+{% endif %}
+{% endwith %}
+</body>
+</html> 

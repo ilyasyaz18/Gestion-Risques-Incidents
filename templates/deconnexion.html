@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title> 🚪Déconnexion |S2m</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='deconnexion.css')}}">
+</head>
+<body>
+    <div class="dashboard">
+    <div class="sidebar">
+       <!-- <a href="{{ url_for('login') }}">
+            <img src="{{ url_for('static', filename='logo1.jpg') }}" class="logo1">
+        </a>
+        -->
+        <ul>
+            <li>
+                <a href="{{ url_for('dashboard') }}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('utilisateurs') }}">
+                    <i class="fa-solid fa-users"></i>
+                    Gestion des utilisateurs
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('risques') }}">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Gestion des risques
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('declaration_incident') }}">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    Déclaration d'incident
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('liste_incidents') }}">
+                    <i class="fa-solid fa-list"></i>
+                    Liste des incidents
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('plan_action') }}">
+                    <i class="fa-solid fa-list-check"></i>
+                    Plan d'action
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('statistiques') }}">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Statistiques
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('administration') }}">
+                    <i class="fa-solid fa-gear"></i>
+                    Administration
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('deconnexion') }}">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Déconnexion
+                </a>
+            </li>
+        </ul>  
+    </div>    
+    <div class="container">
+
+    <div class="card">
+
+        <img src="{{ url_for('static', filename='logo1.jpg') }}" class="logo">
+
+        <div class="icon">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+        </div>
+
+        <h1>Confirmation de déconnexion</h1>
+
+        <p>
+
+            Vous êtes sur le point de quitter l'application de
+            <strong>Gestion des risques et des incidents.</strong>
+
+        </p>
+
+        <p>
+
+            Toutes les informations enregistrées resteront disponibles.
+
+        </p>
+
+        <p class="question">
+
+            Souhaitez-vous vraiment vous déconnecter ?
+
+        </p>
+
+        <div class="buttons">
+
+            <a href="{{ url_for('dashboard') }}" class="btn-annuler">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Annuler
+
+            </a>
+
+            <a href="{{ url_for('login') }}" class="btn-deconnexion">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Déconnexion
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+</div>
+</body>
+</html>

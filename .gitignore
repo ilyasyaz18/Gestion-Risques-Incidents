@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.env
+*.log
+static/code_application.htm
+static/code_application_files/
+static/localhost _ 127.0.0.1 _ application _ phpMyAdmin 5.2.1.htm
+static/localhost _ 127.0.0.1 _ application _ phpMyAdmin 5.2.1_files/

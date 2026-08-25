@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voir risque | S2m</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='voir_risque.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+<img src="{{url_for('static', filename='logo.png')}}" class="logo">
+<h1>Détails du risque</h1>
+<div class="info">
+<label>Titre :</label>
+<span>{{ risque.titre }}</span>
+</div>
+
+<div class="info">
+<label>Catégorie :</label>
+<span>{{ risque.categorie }}</span>
+</div>
+
+<div class="info">
+<label>Probabilité :</label>
+<span>{{ risque.probabilite }}</span>
+</div>
+
+<div class="info">
+<label>Impact :</label>
+<span>{{ risque.impact }}</span>
+</div>
+
+<div class="info">
+<label>Criticité :</label>
+<span>{{ risque.criticite }}</span>
+</div>
+
+<div class="info">
+<label>Statut :</label>
+<span>{{ risque.statut }}</span>
+</div>
+
+<div class="info">
+<label>Responsable :</label>
+<span>{{ risque.responsable }}</span>
+</div>
+
+<div class="info">
+<label>Date d'identification :</label>
+<span>{{ risque.date_creation or '-' }}</span>
+</div>
+
+<div class="info">
+<label>Description :</label>
+<span>{{ risque.description }}</span>
+</div>
+
+<a href="{{ url_for('risques') }}" class="btn-retour">
+Retour
+</a>
+
+
+
+
+
+
+    </div>
+
+</body>
+</html>

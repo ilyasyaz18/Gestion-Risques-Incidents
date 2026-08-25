@@ -1,0 +1,154 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> 📊 Statistique |S2m</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='statistiques.css')}}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+    </head>
+    <body>
+        <div class="dashboard">
+            <div class="sidebar">
+                <!--<h2>S2m</h2>-->
+                <!--<a href="{{ url_for('login') }}"><img src="{{ url_for('static', filename='logo1.jpg') }}" class="logo1" ></a>
+            -->
+                <ul>
+                    <li>
+                        <a href="{{ url_for('dashboard') }}">
+                            <i class="fa-solid fa-house"></i>Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('utilisateurs') }}">
+                            <i class="fa-solid fa-users"></i>Gestion des utilisateurs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('risques') }}">
+                            <i class="fa-solid fa-triangle-exclamation"></i>Gestion des risques
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('declaration_incident') }}">
+                            <i class="fa-solid fa-circle-exclamation"></i>Déclaration d'incident
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('liste_incidents') }}">
+                            <i class="fa-solid fa-list"></i>Liste des incidents
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/plan_action">
+                            <i class="fa-solid fa-list-check"></i>Plan d'action
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/statistiques">
+                            <i class="fa-solid fa-chart-column"></i>Statistiques
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('administration') }}">
+                            <i class="fa-solid fa-gear"></i>Administration
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('deconnexion') }}">
+                            <i class="fa-solid fa-right-from-bracket"></i>Deconnexion
+                        </a>
+                    </li>
+                </ul>
+                <a href="https://s2mworldwide.com/"><img src="{{url_for('static', filename='image3.jpg')}}" class="annonce"></a>
+            </div> 
+            <div class="content">
+                <h1>Tableau de bord statistique</h1>
+                <div class="cards">
+                    <div class="card">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h3>Risques</h3>
+                        <h2>{{nb_risques}}</h2>
+                    </div>
+
+                    <div class="card">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <h3>Incidents</h3>
+                        <h2>{{nb_incidents}}</h2>
+                    </div>
+
+                    <div class="card">
+                        <i class="fa-solid fa-list-check"></i>
+                        <h3>Plan d'action</h3>
+                        <h2>{{nb_plans}}</h2>
+                    </div>
+
+                    <div class="card">
+                        <i class="fa-solid fa-users"></i>
+                        <h3>Utilisateurs</h3>
+                        <h2>{{nb_utilisateurs}}</h2>
+                    </div>
+                </div>
+                <div class="graphiques">
+
+    <div class="graphique">
+        <h3>Risques par catégorie</h3>
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="graphique">
+        <h3>Statut des risques</h3>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="graphique">
+        <h3>Incidents par mois</h3>
+        <canvas id="lineChart"></canvas>
+    </div>
+
+    <div class="graphique">
+        <h3>Criticité des risques</h3>
+        <canvas id="doughnutChart"></canvas>
+    </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- DONNEES ENVOYEES PAR FLASK VERS JAVASCRIPT -->
+<!-- ===================================================== -->
+
+
+    <script id="statistiques-data" type="application/json">
+{
+    "risquesParCategorie": {{ risques_par_categorie | tojson }},
+    "risquesParStatut": {{ risques_par_statut | tojson }},
+    "incidentsParMois": {{ incidents_par_mois | tojson }},
+    "risquesParCriticite": {{ risques_par_criticite | tojson }}
+}
+</script>
+
+<script src="{{ url_for('static', filename='statistiques.js') }}"></script>
+
+
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Plugin pour afficher les pourcentages -->
+
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+<!-- Ton JavaScript -->
+
+<script src="{{ url_for('static', filename='statistiques.js') }}"></script>
+
+            </div>
+        </div>
+        </body>
+
+</html>
+        

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 🗒️ Plan d'action | S2M</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='plan_action.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <div class="sidebar">
+        <!--<a href="{{ url_for('login') }}">
+            <img src="{{ url_for('static', filename='logo1.jpg') }}" class="logo1">
+        </a>
+    --><ul>
+            <li>
+                <a href="{{ url_for('dashboard') }}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+            
+            <li>
+                <a href="{{ url_for('utilisateurs') }}">
+                    <i class="fa-solid fa-users"></i>
+                    Gestion des utilisateurs
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('risques') }}">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Gestion des risques
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('declaration_incident') }}">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    Déclaration d'incident
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('liste_incidents') }}">
+                    <i class="fa-solid fa-list"></i>
+                    Liste des incidents
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('plan_action') }}">
+                    <i class="fa-solid fa-list-check"></i>
+                    Plan d'action
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('statistiques') }}">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Statistiques
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('administration') }}">
+                    <i class="fa-solid fa-gear"></i>
+                    Administration
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('deconnexion') }}">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Déconnexion
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="content">
+       <div class="header">
+            <h1>Suivi des plans d'action</h1>
+        </div>
+        <form action="{{ url_for('plan_action') }}" method="GET" class="search">
+            <input type="text" name="recherche" placeholder="Rechercher un plan d'action..." value="{{ recherche or '' }}">
+        <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Rechercher
+            </button>
+        </form>
+        <table>
+
+    <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Incident</th>
+
+            <th>Gravité</th>
+
+            <th>Responsable</th>
+
+            <th>Action corrective</th>
+
+            <th>Échéance</th>
+
+            <th>Statut</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+        {% for plan in plans %}
+
+        <tr>
+
+            <td>
+                {{ plan.id }}
+            </td>
+
+
+            <td>
+                {{ plan.incident }}
+            </td>
+
+
+            <td>
+    {{ plan.gravite or '-' }}
+            </td>                                      
+
+
+            <td>
+                {{ plan.responsable }}
+            </td>
+
+
+            <td>
+                {{ plan.action_corrective or '-' }}
+            </td>
+
+
+            <td>
+                {{ plan.date_limite or '-' }}
+            </td>
+
+
+            <td>
+                {{ plan.statut or '-' }}
+            </td>
+
+
+            <td>
+
+                <a href="{{ url_for('voir_plan_action', id=plan.id) }}"
+                   class="btn-voir">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                </a>
+
+
+                <a href="{{ url_for('modifier_plan_action', id=plan.id) }}"
+                   class="btn-modifier">
+                    <i class="fa-solid fa-pen"></i>
+                </a>
+
+
+                <a href="{{ url_for('supprimer_plan_action', id=plan.id) }}"
+                   class="btn-supprimer"
+                   onclick="return confirm('Voulez-vous supprimer ce plan d’action ?');">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="8">
+
+                Aucun plan d'action trouvé.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+        {% if plans|length == 0 %}
+        <div class="aucun-plan">
+            <i class="fa-solid fa-circle-info"></i>
+            <h3>Aucun plan d'action disponible</h3>
+            <p>
+                Aucun incident n'a encore été qualifié.<br>
+                Les plans d'action apparaîtront automatiquement après la qualification d'un incident.
+            </p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<script>
+Swal.fire({
+    icon: "{{ category }}",
+    title: "{{ message }}",
+    toast: true,
+    position: "top-end",
+    showConfirmButton: false,
+    timer: 2000
+});
+</script>
+{% endfor %}
+{% endif %}
+{% endwith %}
+</body>
+</html>

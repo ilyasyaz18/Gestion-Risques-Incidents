@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Voir le plan d'action | S2M</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='voir_plan_action.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Détails du plan d'action</h1>
+
+<div class="champ">
+    <label>Incident</label>
+    <input type="text" value="{{ plan.incident or '-' }}" readonly>
+</div>
+
+<div class="champ">
+
+    <label>Action corrective</label>
+
+    <textarea rows="5" readonly>{{ plan.action_corrective or '-' }}</textarea>
+
+</div>
+
+<div class="champ">
+
+    <label>Gravité</label>
+
+    <input type="text" value="{{ plan.gravite or '-' }}" readonly>
+
+</div>
+
+
+
+<div class="champ">
+
+    <label>Responsable</label>
+
+    <input type="text" value="{{ plan.responsable or '-' }}" readonly>
+
+</div>
+
+
+
+<div class="champ">
+
+    <label>Date limite</label>
+
+    <input type="text" value="{{ plan.date_limite or '-' }}" readonly>
+
+</div>
+
+
+
+<div class="champ">
+
+    <label>Statut</label>
+
+    <input type="text" value="{{ plan.statut or '-' }}" readonly>
+
+</div>
+
+
+
+<div class="champ">
+
+    <label>Commentaire</label>
+
+    <textarea rows="4" readonly>{{ plan.commentaire or '-' }}</textarea>
+
+</div>
+
+<a href="{{ url_for('plan_action') }}" class="btn-retour">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Retour
+
+</a>
+
+</div>
+
+</body>
+
+</html>

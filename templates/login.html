@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 🔑  Login Page | S2m </title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="login_page">
+    <form action="{{ url_for('login') }}" method="POST">
+     <!--<img src="{{url_for('static',filename='image13.png')}}" class="logo" >-->
+     <label>Email</label>
+     <div class="input_box">
+    <i class="fa-regular fa-user icon"></i>
+    <input type="email" name="email"
+    placeholder="Entrer votre email" required>
+    </div>
+     <label>Mot de passe</label>
+     <div class="input_box">
+    <i class="fa-solid fa-lock icon"></i>
+
+    <input type="password"
+    name="password"
+    id="password"
+    placeholder="Entrer votre mot de passe"
+    required>
+
+    <span class="eye" onclick="afficherMotPasse()">
+        <i class="fa-regular fa-eye"></i>
+    </span>
+</div>
+     <a href="{{ url_for('motpasseoublier') }}">
+    Mot de passe oublié ?
+</a>
+     <button type="submit" class="connexion_of_page">
+            Se connecter
+            </button>
+    </form>
+    </div>
+    <script src="{{url_for('static',filename='script.js')}}"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<script>
+Swal.fire({
+    icon: "{{ category }}",
+    title: "{{ message }}",
+    toast: true,
+    position: "top-end",
+    showConfirmButton: false,
+    timer: 2000
+});
+</script>
+{% endfor %}
+{% endif %}
+{% endwith %}
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🏠 Dashboard | S2M</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <div class="sidebar">
+
+        <!--<a href="{{ url_for('login') }}">
+
+            <img
+                src="{{ url_for('static', filename='logo1.jpg') }}"
+                class="logo"
+            >-->
+
+        </a>
+
+
+        <ul>
+
+            <li>
+
+                <a href="{{ url_for('dashboard') }}">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Dashboard
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('utilisateurs') }}">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    Gestion des utilisateurs
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('risques') }}">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    Gestion des risques
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('declaration_incident') }}">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    Déclaration d'incident
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('liste_incidents') }}">
+
+                    <i class="fa-solid fa-list"></i>
+
+                    Liste des incidents
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('plan_action') }}">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                    Plan d'action
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('statistiques') }}">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    Statistiques
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('administration') }}">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    Administration
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('deconnexion') }}">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    Deconnexion
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         CONTENU
+    ====================================================== -->
+
+    <div class="content">
+
+
+        <h1>Bienvenue dans votre Dashboard</h1>
+
+
+        <!-- =================================================
+             CARTES STATISTIQUES
+        ================================================== -->
+
+        <div class="cards">
+
+
+            <div class="card">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h3>Utilisateurs</h3>
+
+                <h2>{{ nb_utilisateurs }}</h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <h3>Risques</h3>
+
+                <h2>{{ nb_risques }}</h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                <h3>Incidents</h3>
+
+                <h2>{{ nb_incidents }}</h2>
+
+            </div>
+
+
+            <div class="card">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <h3>Plan d'action</h3>
+
+                <h2>{{ nb_plans }}</h2>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             GRAPHIQUES
+        ================================================== -->
+
+        <div class="graphiques">
+
+
+            <!-- Graphique 1 -->
+
+            <div class="graphique">
+
+                <h3>Risques par catégorie</h3>
+
+                <canvas id="barChart"></canvas>
+
+            </div>
+
+
+
+            <!-- Graphique 2 -->
+
+            <div class="graphique">
+
+                <h3>Statut des risques</h3>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     DONNÉES ENVOYÉES PAR ++++++++++++++++++++++++++++++++++++++++++++++++++++FLASK
+========================================================= -->
+
+<script>
+
+    const categories = {{ categories | tojson }};
+
+    const nombresCategories = {{ nombres_categories | tojson }};
+
+    const statuts = {{ statuts | tojson }};
+
+    const nombresStatuts = {{ nombres_statuts | tojson }};
+
+</script>
+
+
+
+<!-- =========================================================
+     CHART.JS
+========================================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<!-- =========================================================
+     CHART.JS DATALABELS
+========================================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+
+<!-- =========================================================
+     TON JAVASCRIPT
+========================================================= -->
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+
+<!-- =========================================================
+     SWEETALERT
+========================================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+<!-- =========================================================
+     MESSAGES FLASH
+========================================================= -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+            <script>
+
+                Swal.fire({
+
+                    icon: "{{ category }}",
+
+                    title: "{{ message }}",
+
+                    toast: true,
+
+                    position: "top-end",
+
+                    showConfirmButton: false,
+
+                    timer: 2000
+
+                });
+
+            </script>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
+
+
+</body>
+
+</html>

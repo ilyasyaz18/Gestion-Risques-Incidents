@@ -1,0 +1,72 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+body{
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url(image12.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.forgot_login{
+    width: 420px;
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    background-image: url(image11.avif);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.logo{
+    width: 90px;
+    display: block;
+    margin: auto;
+    margin-bottom: 20px;
+}
+.input_box{
+    position: relative;
+    margin-bottom: 20px;
+}
+.input_box input{
+    width: 100%;
+    padding: 15px 45px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    font-size: 16px;
+}
+.icon{
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: gray;
+    font-size: 18px;
+}
+button{
+    position:relative;
+    width: 100%;
+    padding: 20px;
+    background-color:#0a2d6dbb;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+button:hover{
+    background-color:#3072ec;
+}
+a{
+    position: relative;
+    display: block;
+    margin-top: 20px;
+}
+a:hover{
+    color: #0077ff
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voit incident | S2m</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='voir_incident.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    
+<div class="container">
+<img src="{{url_for('static', filename='logo.png')}}" class="logo">
+    <h1><i class="fa-solid fa-eye"></i> Détails de l'incident</h1>
+
+    <div class="card">
+
+        <div class="ligne">
+            <label>Titre de l'incident</label>
+            <p>{{ incident.titre }}</p>
+        </div>
+
+        <div class="ligne">
+            <label>Catégorie</label>
+            <p>{{ incident.categorie }}</p>
+        </div>
+
+        <div class="ligne2">
+
+            <div class="bloc">
+                <label>Date de déclaration</label>
+                <p>{{ incident.date_declaration }}</p>
+            </div>
+
+            <div class="bloc">
+                <label>Heure de déclaration</label>
+                <p>{{ incident.heure_declaration }}</p>
+            </div>
+
+        </div>
+
+        <div class="ligne2">
+
+            <div class="bloc">
+                <label>Déclarant</label>
+                <p>{{ incident.declarant }}</p>
+            </div>
+
+            <div class="bloc">
+                <label>Risque associé</label>
+                <p>{{ incident.risque_associe }}</p>
+            </div>
+
+        </div>
+
+        <div class="ligne2">
+
+            <div class="bloc">
+                <label>Entité / Processus concerné</label>
+                <p>{{ incident.entite_processus }}</p>
+            </div>
+
+            <div class="bloc">
+                <label>Lieu de l'incident</label>
+                <p>{{ incident.lieu }}</p>
+            </div>
+
+        </div>
+
+        <div class="ligne">
+            <label>Description détaillée</label>
+            <div class="description">
+                {{ incident.description }}
+            </div>
+        </div>
+
+        <div class="ligne">
+            <label>Statut</label>
+
+            <span class="statut">
+                {{ incident.statut }}
+            </span>
+        </div>
+
+    </div>
+
+    <div class="boutons">
+
+        <a href="{{ url_for('liste_incidents') }}" class="retour">
+            <i class="fa-solid fa-arrow-left"></i>
+            Retour
+        </a>
+    
+    </div>
+       <button type="button" class="btn-imprimer" onclick="window.print()">
+    <i class="fa-solid fa-print"></i>
+    Imprimer
+    </button> 
+</div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Qualification d'un incident | S2M</title>
+
+
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='qualifier_incident.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="dashboard">
+
+
+
+    <div class="sidebar">
+
+
+<!--
+        <a href="{{ url_for('login') }}">
+
+            <img src="{{ url_for('static', filename='logo1.jpg') }}" class="logo1">
+
+        </a>
+
+-->
+
+        <ul>
+
+
+
+            <li>
+
+                <a href="{{ url_for('dashboard') }}">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Dashboard
+
+                </a>
+
+            </li>
+
+
+
+            <li>
+
+                <a href="{{ url_for('utilisateurs') }}">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    Gestion des utilisateurs
+
+                </a>
+
+            </li>
+
+
+
+            <li>
+
+                <a href="{{ url_for('risques') }}">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    Gestion des risques
+
+                </a>
+
+            </li>
+
+
+
+            <li>
+
+                <a href="{{ url_for('declaration_incident') }}">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    Déclaration d'incident
+
+                </a>
+
+            </li>
+
+
+
+            <li>
+
+                <a href="{{ url_for('liste_incidents') }}">
+
+                    <i class="fa-solid fa-list"></i>
+
+                    Liste des incidents
+
+                </a>
+
+            </li>
+
+
+
+            <li>
+
+                <a href="{{ url_for('plan_action') }}">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                    Plan d'action
+
+                </a>
+
+            </li>
+
+
+
+            <li>
+
+                <a href="{{ url_for('statistiques') }}">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    Statistiques
+
+                </a>
+
+            </li>
+
+
+
+            <li>
+
+                <a href="{{ url_for('administration') }}">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    Administration
+
+                </a>
+
+            </li>
+
+
+
+            <li>
+
+                <a href="{{ url_for('deconnexion') }}">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    Déconnexion
+
+                </a>
+
+            </li>
+
+
+
+        </ul>
+
+
+
+    </div>
+
+
+
+    <div class="container">
+
+
+
+        <h1>Qualification d'un incident</h1>
+
+
+
+        <form action="{{ url_for('qualifier_incident', id=incident.id) }}" method="POST">
+
+
+
+            <fieldset>
+
+
+
+                <legend>Informations déclarées</legend>
+
+
+
+                <div class="groupe">
+
+
+
+                    <div class="champ">
+
+                        <label>Titre de l'incident</label>
+
+                        <input type="text" value="{{ incident.titre }}" readonly>
+
+                    </div>
+
+
+
+                    <div class="champ">
+
+                        <label>Catégorie</label>
+
+                        <input type="text" value="{{ incident.categorie }}" readonly>
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="groupe">
+
+
+
+                    <div class="champ">
+
+                        <label>Date de déclaration</label>
+
+                        <input type="text" value="{{ incident.date_declaration }}" readonly>
+
+                    </div>
+
+
+
+                    <div class="champ">
+
+                        <label>Heure de déclaration</label>
+
+                        <input type="text" value="{{ incident.heure_declaration }}" readonly>
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="groupe">
+
+
+
+                    <div class="champ">
+
+                        <label>Déclarant</label>
+
+                        <input type="text" value="{{ incident.declarant }}" readonly>
+
+                    </div>
+
+
+
+                    <div class="champ">
+
+                        <label>Risque associé</label>
+
+                        <input type="text" value="{{ incident.risque_associe }}" readonly>
+
+                    </div>
+
+
+
+                </div>
+
+                <div class="groupe">
+
+
+
+                    <div class="champ">
+
+                        <label>Entité / Processus concerné</label>
+
+                        <input type="text" value="{{ incident.entite_processus }}" readonly>
+
+                    </div>
+
+
+
+                    <div class="champ">
+
+                        <label>Lieu de l'incident</label>
+
+                        <input type="text" value="{{ incident.lieu }}" readonly>
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="champ">
+
+
+
+                    <label>Description</label>
+
+
+
+                    <textarea rows="5" readonly>{{ incident.description }}</textarea>
+
+
+
+                </div>
+
+
+
+            </fieldset>
+
+
+
+            <fieldset>
+
+
+
+                <legend>Qualification par le responsable</legend>
+
+
+
+                <div class="groupe">
+
+
+
+                    <div class="champ">
+
+
+
+                        <label>Gravité</label>
+
+
+
+                        <select name="gravite" required>
+
+
+
+                            <option value="">Choisir...</option>
+
+                            <option value="Faible">Faible</option>
+
+                            <option value="Moyenne">Moyenne</option>
+
+                            <option value="Élevée">Élevée</option>
+
+                            <option value="Critique">Critique</option>
+
+
+
+                        </select>
+
+
+
+                    </div>
+
+
+
+                    <div class="champ">
+
+
+
+                        <label>Impact</label>
+
+
+
+                        <select name="impact" required>
+
+
+
+                            <option value="">Choisir...</option>
+
+                            <option value="Faible">Faible</option>
+
+                            <option value="Moyen">Moyen</option>
+
+                            <option value="Élevé">Élevé</option>
+
+                            <option value="Critique">Critique</option>
+
+
+
+                        </select>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="groupe">
+
+
+
+                    <div class="champ">
+
+
+
+                        <label>Probabilité</label>
+
+
+
+                        <select name="probabilite" required>
+
+
+
+                            <option value="">Choisir...</option>
+
+                            <option value="Très faible">Très faible</option>
+
+                            <option value="Faible">Faible</option>
+
+                            <option value="Moyenne">Moyenne</option>
+
+                            <option value="Élevée">Élevée</option>
+
+                            <option value="Très élevée">Très élevée</option>
+
+
+
+                        </select>
+
+
+
+                    </div>
+
+
+
+                    <div class="champ">
+
+
+
+                        <label>Responsable du traitement</label>
+
+
+
+                        <input
+
+                            type="text"
+
+                            name="responsable"
+
+                            placeholder="Nom du responsable"
+
+                            required>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div class="champ">
+
+
+
+                    <label>Cause de l'incident</label>
+
+
+
+                    <textarea
+
+                        name="cause"
+
+                        rows="4"
+
+                        placeholder="Décrire la cause..."
+
+                        required></textarea>
+
+
+
+                </div>
+
+
+
+                <div class="champ">
+
+
+
+                    <label>Action corrective</label>
+
+
+
+                    <textarea
+
+                        name="action"
+
+                        rows="4"
+
+                        placeholder="Action à réaliser..."
+
+                        required></textarea>
+
+
+
+                </div>
+
+
+
+                <div class="groupe">
+
+
+
+                    <div class="champ">
+
+
+
+                        <label>Date limite de traitement</label>
+
+
+
+                        <input
+
+                            type="date"
+
+                            name="date_limite" id="date"
+
+                            required>
+
+
+
+                    </div>
+
+
+
+                    <div class="champ">
+
+
+
+                        <label>Statut</label>
+
+
+
+                        <select name="statut" required>
+
+                        <option value="Ouvert">Ouvert</option>
+
+                        <option value="En cours">
+                        En cours
+                        </option>
+
+                        <option value="Terminé">
+                        Terminé
+                        </option>
+
+                        </select>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+                <div class="champ">
+
+
+
+                    <label>Commentaire</label>
+
+
+
+                    <textarea
+
+                        name="commentaire"
+
+                        rows="4"
+
+                        placeholder="Ajouter un commentaire (facultatif)..."></textarea>
+
+
+
+                </div>
+
+
+
+            </fieldset>
+
+
+
+            <div class="boutons">
+
+
+
+                <a href="{{ url_for('liste_incidents') }}"
+
+                   class="btn-annuler">
+
+
+
+                    Annuler
+
+
+
+                </a>
+
+
+
+                <button
+
+                    type="submit"
+
+                    class="btn-ajouter">
+
+
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Enregistrer la qualification
+
+
+
+                </button>
+
+
+
+            </div>
+
+
+
+        </form>
+
+
+
+    </div>
+
+
+
+</div>
+
+<script>
+    document.getElementById("date").min =
+        new Date().toISOString().split("T")[0];
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<script>
+Swal.fire({
+    icon: "{{ category }}",
+    title: "{{ message }}",
+    toast: true,
+    position: "top-end",
+    showConfirmButton: false,
+    timer: 2000
+});
+</script>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+</body>
+
+</html>

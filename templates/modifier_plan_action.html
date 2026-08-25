@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 🖊️ Modifier Plan d'action|S2m </title>
+    <link rel="stylesheet" href="{{url_for('static', filename='modifier_plan_action.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+    <div class="sidebar">
+        <a href="{{ url_for('login') }}">
+            <img src="{{ url_for('static', filename='logo1.jpg') }}" class="logo1">
+        </a>
+        <ul>
+            <li>
+                <a href="{{ url_for('dashboard') }}">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+            
+            <li>
+                <a href="{{ url_for('utilisateurs') }}">
+                    <i class="fa-solid fa-users"></i>
+                    Gestion des utilisateurs
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('risques') }}">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Gestion des risques
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('declaration_incident') }}">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    Déclaration d'incident
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('liste_incidents') }}">
+                    <i class="fa-solid fa-list"></i>
+                    Liste des incidents
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('plan_action') }}">
+                    <i class="fa-solid fa-list-check"></i>
+                    Plan d'action
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('statistiques') }}">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Statistiques
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('administration') }}">
+                    <i class="fa-solid fa-gear"></i>
+                    Administration
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('deconnexion') }}">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Déconnexion
+                </a>
+            </li>
+        </ul>
+    </div>
+<body>
+
+<div class="dashboard">
+
+    <div class="container">
+
+        <h1>Modifier le plan d'action</h1>
+
+        <form method="POST">
+
+            <fieldset>
+
+                <legend>Informations du plan d'action</legend>
+
+                <div class="groupe">
+
+                    <div class="champ">
+
+                        <label>Incident</label>
+
+                        <input
+                            type="text"
+                            value="{{ plan.incident }}"
+                            readonly>
+
+                    </div>
+
+                    <div class="champ">
+
+                        <label>Gravité</label>
+
+                        <select name="gravite" required>
+
+                            <option value="Faible"
+                                {% if plan.gravite == "Faible" %}selected{% endif %}>
+                                Faible
+                            </option>
+
+                            <option value="Moyenne"
+                                {% if plan.gravite == "Moyenne" %}selected{% endif %}>
+                                Moyenne
+                            </option>
+
+                            <option value="Élevée"
+                                {% if plan.gravite == "Élevée" %}selected{% endif %}>
+                                Élevée
+                            </option>
+
+                            <option value="Critique"
+                                {% if plan.gravite == "Critique" %}selected{% endif %}>
+                                Critique
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="groupe">
+
+                    <div class="champ">
+
+                        <label>Responsable</label>
+
+                        <input
+                            type="text"
+                            name="responsable"
+                            value="{{ plan.responsable or '' }}"
+                            required>
+
+                    </div>
+
+                    <div class="champ">
+
+                        <label>Date limite</label>
+
+                        <input
+                            type="date"
+                            name="date_limite"
+                            value="{{ plan.date_limite or '' }}"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="champ">
+
+                    <label>Action corrective</label>
+
+                    <textarea
+                        name="action_corrective"
+                        rows="5"
+                        required>{{ plan.action_corrective or '' }}</textarea>
+
+                </div>
+
+
+                <div class="groupe">
+
+                    <div class="champ">
+
+                        <label>Statut</label>
+
+                        <select name="statut" required>
+
+                            <option value="Ouvert"
+                                {% if plan.statut == "Ouvert" %}selected{% endif %}>
+                                Ouvert
+                            </option>
+
+                            <option value="En cours"
+                                {% if plan.statut == "En cours" %}selected{% endif %}>
+                                En cours
+                            </option>
+
+                            <option value="Terminé"
+                                {% if plan.statut == "Terminé" %}selected{% endif %}>
+                                Terminé
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="champ">
+
+                    <label>Commentaire</label>
+
+                    <textarea
+                        name="commentaire"
+                        rows="4">{{ plan.commentaire or '' }}</textarea>
+
+                </div>
+
+            </fieldset>
+
+
+            <div class="boutons">
+
+                <a href="{{ url_for('plan_action') }}"
+                   class="btn-annuler">
+                    Annuler
+                </a>
+
+                <button type="submit"
+                        class="btn-ajouter">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Enregistrer les modifications
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

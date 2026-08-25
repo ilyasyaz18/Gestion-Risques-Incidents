@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un utilisateur | S2m</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='ajouter_utilisateur.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+<div class="dashboard">
+        <div class="sidebar">
+            <!--<h2>S2m</h2>-->
+           <!-- <a href="{{ url_for('login') }}"><img src="{{ url_for('static', filename='logo1.jpg') }}" class="logo1" ></a>
+        -->
+            <ul>
+                <li>
+                    <a href="{{ url_for('dashboard') }}">
+                        <i class="fa-solid fa-house"></i>Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="/utilisateurs">
+                        <i class="fa-solid fa-users"></i>Gestion des utilisateurs
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('risques') }}">
+                        <i class="fa-solid fa-triangle-exclamation"></i>Gestion des risques
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('declaration_incident') }}">
+                        <i class="fa-solid fa-circle-exclamation"></i>Déclaration d'incident
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('liste_incidents') }}">
+                        <i class="fa-solid fa-list"></i>Liste des incidents
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('plan_action') }}">
+                        <i class="fa-solid fa-list-check"></i>Plan d'action
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('statistiques') }}">
+                        <i class="fa-solid fa-chart-column"></i>Statistiques
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('administration') }}">
+                        <i class="fa-solid fa-gear"></i>Administration
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('deconnexion') }}">
+                        <i class="fa-solid fa-right-from-bracket"></i>Deconnexion
+                    </a>
+                </li>
+            </ul>
+        </div> 
+        <div class="content">
+<form method="POST">
+    <img src="{{url_for('static', filename='logo.png')}}" class="logo">
+    <label>Nom</label>
+    <input type="text" name="nom" value="{{ utilisateur.nom if utilisateur else '' }}" required>
+
+    <label>Prénom</label>
+    <input type="text" name="prenom" value="{{ utilisateur.prenom if utilisateur else '' }}" required>
+
+    <label>Email</label>
+    <input type="email" name="email" value="{{ utilisateur.email if utilisateur else '' }}" required>
+
+    <label>Téléphone</label>
+    <input type="text" name="telephone" value="{{ utilisateur.telephone if utilisateur else '' }}" required>
+
+    <label>Mot de passe</label>
+
+    <div class="input_box">
+        <input type="password" name="mot_de_passe" id="password" value="{{ utilisateur.mot_de_passe if utilisateur else '' }}">
+
+        <span class="eye" onclick="afficherMotPasse()" id="password">
+            <i class="fa-regular fa-eye"></i>
+        </span>
+    </div>
+
+    <label>Rôle</label>
+
+    <select name="role">
+
+        <option value="Admin"
+        {% if utilisateur and utilisateur.role == "Administrateur" %}selected{% endif %}>
+            Administrateur
+        </option>
+
+        <option value="Risk Manager"
+        {% if utilisateur and utilisateur.role == "Risk Manager" %}selected{% endif %}>
+            Risk Manager
+        </option>
+
+        <option value="Manager"
+        {% if utilisateur and utilisateur.role == "Manager" %}selected{% endif %}>
+            Manager
+        </option>
+
+        <option value="collaborateur"
+        {% if utilisateur and utilisateur.role == "Collaborateur" %}selected{% endif %}>
+            Collaborateur
+        </option>
+
+    </select>
+
+    <label>Département</label>
+
+    <input
+        type="text"
+        name="departement"
+        value="{{ utilisateur.departement if utilisateur else '' }}"
+        required
+    >
+
+    <label>Statut</label>
+
+    <select name="statut">
+
+        <option value="Actif"
+        {% if utilisateur and utilisateur.statut == "Actif" %}selected{% endif %}>
+            Actif
+        </option>
+
+        <option value="Inactif"
+        {% if utilisateur and utilisateur.statut == "Inactif" %}selected{% endif %}>
+            Inactif
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        {% if utilisateur %}
+            Modifier
+        {% else %}
+            Ajouter
+        {% endif %}
+    </button>
+
+</form>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<script>
+Swal.fire({
+    icon: "{{ category }}",
+    title: "{{ message }}",
+    toast: true,
+    position: "top-end",
+    showConfirmButton: false,
+    timer: 2000
+});
+</script>
+{% endfor %}
+{% endif %}
+{% endwith %}
+</body>
+</html>

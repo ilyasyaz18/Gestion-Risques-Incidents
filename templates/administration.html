@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> ⚙️ Administration |S2m</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='administration.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+</head>
+<body>
+    <div class="dashboard">
+            <div class="sidebar">
+                <!--<h2>S2m</h2>-->
+               <!-- <a href="{{ url_for('login') }}"><img src="{{ url_for('static', filename='logo1.jpg') }}" class="logo1" ></a>
+                -->
+
+                <ul>
+                    <li>
+                        <a href="{{ url_for('dashboard') }}">
+                            <i class="fa-solid fa-house"></i>Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('utilisateurs') }}">
+                            <i class="fa-solid fa-users"></i>Gestion des utilisateurs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('risques') }}">
+                            <i class="fa-solid fa-triangle-exclamation"></i>Gestion des risques
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('declaration_incident') }}">
+                            <i class="fa-solid fa-circle-exclamation"></i>Déclaration d'incident
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('liste_incidents') }}">
+                            <i class="fa-solid fa-list"></i>Liste des incidents
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/plan_action">
+                            <i class="fa-solid fa-list-check"></i>Plan d'action
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/statistiques">
+                            <i class="fa-solid fa-chart-column"></i>Statistiques
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/administration">
+                            <i class="fa-solid fa-gear"></i>Administration
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('deconnexion') }}">
+                            <i class="fa-solid fa-right-from-bracket"></i>Deconnexion
+                        </a>
+                    </li>
+            </div> 
+               <div class="content">
+                <h1>Administration</h1>
+                  <div class="box">
+                    <h3><i class="fa-solid fa-info-circle"></i> Information de l'application</h3>
+                    <br>
+                    <p><strong>Nom:</strong> Gestion des risque et saisies des incidents</p>
+                     <br> <hr> <br>
+                    <p><strong>Entreprise:</strong> S2M (Société Maghrébine de Monétique)</p>
+                     <br> <hr> <br>
+                    <p><strong>Version:</strong> 1.0</p>
+                     <br> <hr> <br>
+                    <p><strong>Création:</strong> 2025</p>
+                  </div>
+
+                  <div class="box4">
+                        <h3><i class="fa-solid fa-users"></i> Roles</h3>
+                        <br>
+                        <p><strong>Role1:</strong> Administrateur</p>
+                        <br> <hr> <br>
+                        <p><strong>Role2:</strong> Risk Manager</p>
+                        <br> <hr> <br>
+                        <p><strong>Role3:</strong> Manager</p>
+                        <br> <hr> <br>
+                        <p><strong>Role4:</strong> Collaborateur</p>
+                     </div>
+                     
+                     <div class="box3">
+                        <h3><i class="fa-solid fa-shield-halved"></i> Sécurité</h3>
+                        <br>
+                        <p><strong>Mot de passe minimum:</strong> 8 caractères</p>
+                        <br> <hr> <br>
+                        <p><strong>Tentatives de connexion:</strong> 3</p>
+                        <br> <hr> <br>
+                        <p><strong>Session:</strong> 30 minutes</p>
+                     </div>
+                    
+                     <div class="box1">
+                     <h3><i class="fa-solid fa-gear"></i> Paramètres Généraux</h3>
+                     <br>
+                     <div class="parametre">
+                        <label>
+                      <input type="checkbox" >Notification activées
+                    </label>
+                     </div>
+
+                      <div class="parametre">
+                        <label>
+                      <input type="checkbox" >Sauvgarde automatique
+                    </label>
+                     </div>
+
+                     <div class="parametre">
+                        <label>
+                      <input type="checkbox" >Mode maintenance
+                    </label>
+                     </div>
+                     </div>
+                     
+                     <div class="box2">
+                       <h3><i class="fa-solid fa-chart-pie"></i>Statistiques</h3>
+                       <br>
+                       <canvas id="adminChart"></canvas>
+                     </div>
+
+<footer>&copy; S2M(Société Maghrébine de Monétique)<a href="https://s2mworldwide.com/"><img src="{{url_for('static', filename='logo.png')}}" class="logo"></a></footer>
+
+
+
+</div>
+    </div>
+    
+<script>
+    const administrationData = {
+        utilisateurs: Number("{{ nb_utilisateurs }}"),
+        risques: Number("{{ nb_risques }}"),
+        incidents: Number("{{ nb_incidents }}"),
+        plans: Number("{{ nb_plans }}")
+    };
+
+    console.log(administrationData);
+</script>
+
+    <script src="{{url_for('static', filename='administration.js')}}"></script>
+</body>
+</html>

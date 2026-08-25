@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voir_utilisateur | S2m</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='voir_utilisateur.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+<img src="{{url_for('static', filename='logo.png')}}" class="logo">
+<h1>Détails de l'utilisateur</h1>
+
+<div class="info">
+<label>Nom :</label>
+<span>{{ utilisateur.nom }}</span>
+</div>
+
+<div class="info">
+<label>Prénom :</label>
+<span>{{ utilisateur.prenom }}</span>
+</div>
+
+<div class="info">
+<label>Email :</label>
+<span>{{ utilisateur.email }}</span>
+</div>
+
+<div class="info">
+<label>Téléphone :</label>
+<span>{{ utilisateur.telephone }}</span>
+</div>
+
+<div class="info">
+<label>Département :</label>
+<span>{{ utilisateur.departement }}</span>
+</div>
+
+<div class="info">
+<label>Rôle :</label>
+<span>{{ utilisateur.role }}</span>
+</div>
+
+<div class="info">
+<label>Statut :</label>
+<span>{{ utilisateur.statut }}</span>
+</div>
+
+<a href="{{ url_for('utilisateurs') }}" class="btn-retour">
+Retour
+</a>
+
+</div>
+
+</body>
+</html>

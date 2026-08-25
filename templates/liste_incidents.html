@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 📋 Liste des incidents | S2m</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='liste_incidents.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="sidebar">
+            <!--<h2>S2m</h2>-->
+            <!--<a href="{{ url_for('login') }}"><img src="{{ url_for('static', filename='logo1.jpg') }}" class="logo1" ></a>
+        -->
+            <ul>
+                <li>
+                    <a href="{{ url_for('dashboard') }}">
+                        <i class="fa-solid fa-house"></i>Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('utilisateurs') }}">
+                        <i class="fa-solid fa-users"></i>Gestion des utilisateurs
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('risques') }}">
+                        <i class="fa-solid fa-triangle-exclamation"></i>Gestion des risques
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('declaration_incident') }}">
+                        <i class="fa-solid fa-circle-exclamation"></i>Déclaration d'incident
+                    </a>
+                </li>
+                <li>
+                    <a href="/liste_incidents">
+                        <i class="fa-solid fa-list"></i>Liste des incidents
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('plan_action') }}">
+                        <i class="fa-solid fa-list-check"></i>Plan d'action
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('statistiques') }}">
+                        <i class="fa-solid fa-chart-column"></i>Statistiques
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('administration') }}">
+                        <i class="fa-solid fa-gear"></i>Administration
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('deconnexion') }}">
+                        <i class="fa-solid fa-right-from-bracket"></i>Deconnexion
+                    </a>
+                </li>
+            </ul>
+        </div> 
+    <div class="container">
+
+
+
+    <div class="header">
+
+    <h1>Liste des incidents</h1>
+
+    <div class="header-buttons">
+
+        <a href="{{ url_for('export_incidents_excel', recherche=recherche) }}"
+           class="btn-excel">
+
+            <i class="fa-solid fa-file-excel"></i>
+
+            Exporter Excel
+
+        </a>
+
+        <a href="{{ url_for('declaration_incident') }}"
+           class="btn-ajouter">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Déclarer un incident
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+    <div class="recherche">
+
+
+
+        <form method="GET" action="{{ url_for('liste_incidents') }}">
+
+
+
+            <input
+
+                type="text"
+
+                name="recherche"
+
+                placeholder="Rechercher un incident..."
+
+                value="{{ recherche if recherche else '' }}">
+
+
+
+            <button type="submit">
+
+
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+
+
+                Rechercher
+
+
+
+            </button>
+
+
+
+        </form>
+
+
+
+    </div>
+
+
+
+    <div class="table-responsive">
+
+
+
+        <table>
+
+
+
+            <thead>
+
+
+
+                <tr>
+
+
+
+                    <th>Titre</th>
+
+
+
+                    <th>Catégorie</th>
+
+
+
+                    <th>Date</th>
+
+
+
+                    <th>Heure</th>
+
+
+
+                    <th>Déclarant</th>
+
+
+
+                    <th>Risque associé</th>
+
+
+
+                    <th>Entité</th>
+
+
+
+                    <th>Lieu</th>
+
+
+
+                    <th>Statut</th>
+
+
+
+                    <th>Actions</th>
+
+
+
+                </tr>
+
+
+
+            </thead>
+
+
+
+            <tbody>
+
+
+
+            {% for incident in incidents %}
+
+
+
+                <tr>
+
+
+
+                    <td>{{ incident.titre }}</td>
+
+
+
+                    <td>{{ incident.categorie }}</td>
+
+
+
+                    <td>{{ incident.date_declaration }}</td>
+
+
+
+                    <td>{{ incident.heure_declaration }}</td>
+
+
+
+                    <td>{{ incident.declarant }}</td>
+
+
+
+                    <td>{{ incident.risque_associe }}</td>
+
+
+
+                    <td>{{ incident.entite_processus }}</td>
+
+
+
+                    <td>{{ incident.lieu }}</td>
+
+
+
+                    <td>
+
+
+
+                        <span class="statut">
+
+
+
+                            {{ incident.statut }}
+
+
+
+                        </span>
+
+
+
+                    </td>
+
+                        <td class="actions">
+
+    <a href="{{ url_for('voir_incident', id=incident.id) }}" class="btn-action voir">
+        <i class="fa-solid fa-eye"></i>
+    </a>
+
+    <a href="{{ url_for('qualifier_incident', id=incident.id) }}" class="btn-action qualifier">
+        <i class="fa-solid fa-user-check"></i>
+    </a>
+
+    <a href="{{ url_for('modifier_incident', id=incident.id) }}" class="btn-action modifier">
+        <i class="fa-solid fa-pen"></i>
+    </a>
+
+    <a href="{{ url_for('supprimer_incident', id=incident.id) }}"
+       class="btn-action supprimer"
+       onclick="return confirm('Voulez-vous supprimer cet incident ?')">
+
+        <i class="fa-solid fa-trash"></i>
+
+    </a>
+
+</td>
+                </tr>
+
+
+            {% else %}
+
+
+
+                <tr>
+
+
+
+                    <td colspan="10" style="text-align:center; padding:25px;">
+
+
+
+                        Aucun incident déclaré.
+
+
+
+                    </td>
+
+
+
+                </tr>
+
+
+
+            {% endfor %}
+
+
+
+            </tbody>
+
+
+
+        </table>
+
+
+
+    </div>
+
+
+    </div>
+    </div> 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<script>
+Swal.fire({
+    icon: "{{ category }}",
+    title: "{{ message }}",
+    toast: true,
+    position: "top-end",
+    showConfirmButton: false,
+    timer: 2000
+});
+</script>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+</body>
+</html>

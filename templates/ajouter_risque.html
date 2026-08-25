@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter Risques | S2m</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='ajouter_risque.css')}}">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+<div class="dashboard">
+        <div class="sidebar">
+            <!--<h2>S2m</h2>-->
+            <!--<a href="{{ url_for('login') }}"><img src="{{ url_for('static', filename='logo1.jpg') }}" class="logo1" ></a>
+        -->
+            <ul>
+                <li>
+                    <a href="{{ url_for('dashboard') }}">
+                        <i class="fa-solid fa-house"></i>Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('utilisateurs') }}/">
+                        <i class="fa-solid fa-users"></i>Gestion des utilisateurs
+                    </a>
+                </li>
+                <li>
+                    <a href="/risques">
+                        <i class="fa-solid fa-triangle-exclamation"></i>Gestion des risques
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('declaration_incident') }}">
+                        <i class="fa-solid fa-circle-exclamation"></i>Déclaration d'incident
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('liste_incidents') }}">
+                        <i class="fa-solid fa-list"></i>Liste des incidents
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('plan_action') }}">
+                        <i class="fa-solid fa-list-check"></i>Plan d'action
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('statistiques') }}">
+                        <i class="fa-solid fa-chart-column"></i>Statistiques
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('administration') }}">
+                        <i class="fa-solid fa-gear"></i>Administration
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('deconnexion') }}">
+                        <i class="fa-solid fa-right-from-bracket"></i>Deconnexion
+                    </a>
+                </li>
+            </ul>
+        </div> 
+
+<div class="container">
+
+<h1>Ajouter un risque</h1>
+
+<form action="{% if risque %}
+{{ url_for('modifier_risque', id=risque["id"])}}
+{% else %}
+{{ url_for('ajouter_risque') }}
+{% endif %}" method="POST">
+
+<div class="groupe">
+
+<div class="champ">
+<label>Titre du risque</label>
+<input type="text" name="titre" value=" {{ risque.titre  if risque else '' }}" required>
+</div>
+
+<div class="champ">
+<label>Catégorie</label>
+<select name="categorie" required>
+<option value="">Choisir...</option>
+<option value="Opérationnel" {% if risque and risque.categorie == "Opérationnel" %}selected{% endif %}>Opérationnel</option>
+<option value="Financier" {% if risque and risque.categorie == "Financier" %}selected{% endif %}>Financier</option>
+<option value="Informatique" {% if risque and risque.categorie == "Informatique" %}selected{% endif %}>Informatique</option>
+<option value="Juridique" {% if risque and risque.categorie == "Juridique" %}selected{% endif %}>Juridique</option>
+<option value="Sécurité" {% if risque and risque.categorie == "Sécurité" %}selected{% endif %}>Sécurité</option>
+</select>
+</div>
+
+</div>
+
+<div class="groupe">
+
+<div class="champ">
+<label>Probabilité</label>
+<select name="probabilite" id="probabilite" required>
+<option value="1" {% if risque and risque.probabilite == 1 %}selected{% endif %}>1 - Très faible</option>
+<option value="2" {% if risque and risque.probabilite == 2 %}selected{% endif %}>2 - Faible</option>
+<option value="3" {% if risque and risque.probabilite == 3 %}selected{% endif %}>3 - Moyenne</option>
+<option value="4" {% if risque and risque.probabilite == 4 %}selected{% endif %}>4 - Élevée</option>
+<option value="5" {% if risque and risque.probabilite == 5 %}selected{% endif %}>5 - Très élevée</option>
+</select>
+</div>
+
+<div class="champ">
+<label>Impact</label>
+<select name="impact" id="impact" required>
+<option value="1" {% if risque and risque.impact == 1 %}selected{% endif %}>1 - Très faible</option>
+<option value="2" {% if risque and risque.impact == 2 %}selected{% endif %}>2 - Faible</option>
+<option value="3" {% if risque and risque.impact == 3 %}selected{% endif %}>3 - Moyen</option>
+<option value="4" {% if risque and risque.impact == 4 %}selected{% endif %}>4 - Élevé</option>
+<option value="5" {% if risque and risque.impact == 5 %}selected{% endif %}>5 - Très élevé</option>
+</select>
+</div>
+
+</div>
+
+<div class="groupe">
+
+<div class="champ">
+<label>Criticité</label>
+<input type="text" id="criticite" name="criticite" value="{{ risque.criticite if risque else '' }}" readonly>
+</div>
+
+<div class="champ">
+<label>Statut</label>
+<select name="statut">
+<option value="Ouvert" {% if risque and risque.categorie == "Ouvert" %}selected{% endif %}>Ouvert</option>
+<option value="En cours" {% if risque and risque.categorie == "En cours" %}selected{% endif %}>En cours</option>
+<option value="Traité" {% if risque and risque.categorie == "Traité" %}selected{% endif %}>Traité</option>
+<option value="Clos" {% if risque and risque.categorie == "Clos" %}selected{% endif %}>Clos</option>
+</select>
+</div>
+
+</div>
+
+<div class="groupe">
+
+<div class="champ">
+<label>Responsable</label>
+<input type="text" name="responsable" value="{{ risque.responsable if risque else '' }}">
+</div>
+
+<div class="champ">
+<label>date_creation</label>
+<input type="date" name="date_creation" value="{{ risque.date_creation if risque else '' }}">
+</div>
+
+</div>
+
+<div class="champ">
+
+<label>Description</label>
+
+<textarea name="description" rows="5" >{{ risque.description if risque else '' }}</textarea>
+
+</div>
+
+<div class="boutons">
+
+<a href="{{ url_for('risques') }}" class="btn-annuler">
+Annuler
+</a>
+
+<button type="submit" class="btn-ajouter">
+    {% if risque %}
+        Modifier le risque
+    {% else %}
+        Ajouter le risque
+    {% endif %}
+</button>
+
+</div>
+
+</form>
+
+</div>
+</div>
+<script>
+
+const probabilite = document.getElementById("probabilite");
+const impact = document.getElementById("impact");
+const criticite = document.getElementById("criticite");
+
+function calculerCriticite(){
+
+let p = parseInt(probabilite.value);
+let i = parseInt(impact.value);
+
+criticite.value = p * i;
+
+}
+
+probabilite.addEventListener("change", calculerCriticite);
+impact.addEventListener("change", calculerCriticite);
+
+calculerCriticite();
+
+</script>  
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<script>
+Swal.fire({
+    icon: "{{ category }}",
+    title: "{{ message }}",
+    toast: true,
+    position: "top-end",
+    showConfirmButton: false,
+    timer: 2000
+});
+</script>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+
+
+</body>
+</html>

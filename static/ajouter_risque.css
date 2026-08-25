@@ -1,0 +1,129 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+body{
+    background: #f4f6f9;
+    justify-content: center;
+    align-items: center;
+    height: 120vh;
+}
+.dashboard{
+    display: flex;
+    min-height:120vh;
+}
+.sidebar{
+    width: 260px;
+    background: #001730;
+    color: white;
+    padding:20px;
+}
+.sidebar ul{
+  list-style: none;
+}
+.sidebar ul li{
+    margin: 18px 0;
+}
+.sidebar ul li a{
+    text-decoration: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-size:17px;
+}
+.sidebar ul li a i{
+   width:30px;
+   font-size:20px;
+}
+.sidebar ul li a:hover{
+  background: #0055aa;
+}
+.logo1{
+    width: 99px;
+    display: block;
+    margin: auto;
+    margin-bottom: 20px;
+    margin-top: -20px;
+    margin-right: 60px;
+    padding: 10px;
+}
+.container{
+    flex: 1;
+    padding:20px;
+}
+.container h1{
+    color: #003366;
+    margin-bottom: 36px;
+}
+form{
+    width: 100%;
+    background: #ffffff;
+    padding: 20px;
+    margin: 30px auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+form label{
+    display:inline;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #003366;
+}
+form input,form select{
+    width: 100%;
+    padding:5px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    outline:none;
+    font-size:17px;
+    transition:0.3s;
+}
+form input:focus,form select:focus{
+    border: 2px solid #003366;;
+}
+form button{
+    width: 100%;
+    padding:12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    outline:none;
+    font-size:25px;
+    transition:0.3s;
+    cursor: pointer;
+    color: white;
+    background:#003366;
+    margin-top: 20px;
+}
+form textarea{
+    width: 100%;
+    padding:12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    outline:none;
+    font-size:25px;
+    transition:0.3s;
+    color: rgb(0, 0, 0);
+    background:#ffffff
+}
+form a{
+    padding:5px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    outline:none;
+    text-decoration: none;
+    font-size:25px;
+    transition:0.3s;
+    cursor: pointer;
+    color: rgb(255, 255, 255);
+    background:#003366;
+    margin-top: 20px;
+}
+form button:hover{
+    background: blue;
+}
